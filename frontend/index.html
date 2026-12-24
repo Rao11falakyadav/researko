@@ -1,0 +1,782 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Researko — Research. Connect. Collaborate.</title>
+  <meta name="description" content="A global research discovery and collaboration ecosystem. Discover research, connect with brilliant minds, and collaborate on ideas that move the world forward." />
+  <link rel="icon" type="image/svg+xml" href="{% static 'assets/favicon.svg' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}" />
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+  <div id="scroll-progress-bar" class="scroll-progress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <!-- Section A: Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Researko Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0B1120"/>
+          <rect x="1" y="1" width="62" height="62" rx="15" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+          <path d="M20 42L32 18L46 34L28 46L20 42Z" stroke="#38BDF8" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 18L28 46" stroke="#818CF8" stroke-opacity="0.65" stroke-width="2"/>
+          <circle cx="32" cy="18" r="4.5" fill="#38BDF8"/>
+          <circle cx="46" cy="34" r="4" fill="#818CF8"/>
+          <circle cx="20" cy="42" r="4" fill="#34D399"/>
+          <circle cx="28" cy="46" r="3.5" fill="#E2E8F0"/>
+        </svg>
+        <span>Researko</span>
+        <span class="brand-tag">Pre-Launch</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#discover">Discover</a></li>
+          <li><a href="#opportunities">Opportunities</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="/waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-links">
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#community">Community</a>
+      <a href="#events">Events</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="/waitlist.html" class="btn btn-primary" style="width: 100%;">Join Waitlist</a>
+  </div>
+
+  <main>
+    <!-- Section B: Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Early-Access Platform · Cohort 01 Now Open
+          </span>
+          <h1 class="hero-title">
+            Research shouldn't happen <span class="gradient-text">in isolation.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover research, connect with brilliant minds, and collaborate on ideas that move the world forward.
+          </p>
+          <div class="hero-ctas">
+            <a href="/waitlist.html" class="btn btn-primary btn-lg">
+              Join the Waitlist
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#discover" class="btn btn-secondary btn-lg">Explore Researko</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>Research. Connect. Collaborate.</strong>
+              <span>A global research discovery and collaboration ecosystem</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong>16+ Disciplines</strong>
+              <span>Built for interdisciplinary breakthroughs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Abstract animated research network illustration">
+          <div class="hero-orbital-ring" aria-hidden="true"></div>
+          <canvas id="research-network-canvas"></canvas>
+          <div class="network-overlay-cards">
+            <div class="floating-node-card">
+              <div class="floating-node-label">AI Intelligence · Concept</div>
+              <div class="floating-node-title">Explainable Research Matching</div>
+              <div class="floating-node-sub">Domains, skills &amp; shared interests</div>
+            </div>
+            <div class="floating-node-card bottom-right">
+              <div class="floating-node-label">7 Connected Pillars</div>
+              <div class="floating-node-title">Papers · Projects · Events · Labs</div>
+              <div class="floating-node-sub">Built for global interdisciplinary teams</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: The Problem -->
+    <section class="section section-alt" id="problem">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why Researko Exists</span>
+          <h2 class="section-title">Great ideas stall when researchers work in silos.</h2>
+          <p class="section-desc">
+            Today's academic and R&amp;D landscape splits literature, collaborators, and funding opportunities across disconnected tools.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <path d="M14 17.5h7M17.5 14v7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Fragmented research</h3>
+            <p>Research resources are scattered across platforms.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="8" r="3.5"/>
+                <circle cx="17" cy="16" r="3.5"/>
+                <path d="M11 10.5l3 3" stroke-dasharray="2 2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Difficult collaboration</h3>
+            <p>Finding suitable research partners is difficult.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Limited opportunities</h3>
+            <p>Research opportunities are not easily discoverable.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Isolated communities</h3>
+            <p>Researchers lack a shared discussion ecosystem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: Our Solution — 7 Interconnected Product Pillars -->
+    <section class="section" id="discover">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">One Connected Ecosystem</span>
+          <h2 class="section-title">Seven interconnected pillars for modern research.</h2>
+          <p class="section-desc">
+            Explore how Researko plans to unite literature discovery, project opportunities, collaboration, academic communities, institutional workspaces, live learning events, and explainable AI matching.
+          </p>
+        </div>
+
+        <!-- Interactive 7-Pillar Feature Stage -->
+        <div class="ecosystem-stage" id="ecosystem-stage">
+          <div class="pillar-tabs" role="tablist" aria-label="Researko product pillars">
+            <button type="button" class="pillar-tab active" role="tab" aria-selected="true" data-pillar="0">01 · Discovery</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="1">02 · Opportunities</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="2">03 · Collaboration</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="3">04 · Community</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="4">05 · Institutions</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="5">06 · Events</button>
+            <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="6">07 · AI Intelligence</button>
+          </div>
+
+          <div class="stage-window">
+            <div class="stage-panel active" data-pillar-panel="0">
+              <div class="stage-copy">
+                <span class="module-num">01 · AI Research Discovery</span>
+                <h3>Semantic paper &amp; topic exploration</h3>
+                <p>Search publications by title, author, keyword, or natural-language question, save papers into curated libraries, and read structured AI summaries grounded in open metadata.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">OpenAlex</span>
+                  <span class="tag-chip">Crossref</span>
+                  <span class="tag-chip">arXiv</span>
+                  <span class="tag-chip">Saved Libraries</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); font-family:var(--font-mono);">
+                  <span>SEMANTIC LITERATURE INDEX</span>
+                  <span>CONCEPT PREVIEW</span>
+                </div>
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span>Natural-language &amp; domain filtering</span><span class="tag-chip">Search</span></div>
+                <div class="stage-row"><span>Verified DOI, citation &amp; author links</span><span class="tag-chip">Metadata</span></div>
+                <div class="stage-row"><span>AI-generated structured paper briefs</span><span class="tag-chip">Summaries</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="1">
+              <div class="stage-copy">
+                <span class="module-num">02 · Research Opportunities</span>
+                <h3>Transparent academic &amp; lab opportunities</h3>
+                <p>Publish and apply to research internships, RA positions, calls for collaborators, and lab fellowships with clear eligibility, compensation status, and organizer review tracking.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Internships</span>
+                  <span class="tag-chip">RA Roles</span>
+                  <span class="tag-chip">Calls for Papers</span>
+                  <span class="tag-chip">Application Tracking</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span><span class="stage-pulse-ring" style="display:inline-block;margin-right:8px;"></span>Verified Opportunity Listing</span><span class="tag-chip">Status</span></div>
+                <div class="stage-row"><span>Clear Paid / Unpaid / Stipend Disclosure</span><span class="tag-chip">Transparent</span></div>
+                <div class="stage-row"><span>Applicant Shortlisting &amp; Updates</span><span class="tag-chip">Workflow</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="2">
+              <div class="stage-copy">
+                <span class="module-num">03 · Researcher Network &amp; Collaboration</span>
+                <h3>Build meaningful research teams</h3>
+                <p>Create scholarly profiles with skills, publications, and availability. Send structured collaboration requests, form interdisciplinary teams, and organize shared research projects.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Researcher Profiles</span>
+                  <span class="tag-chip">Team Formation</span>
+                  <span class="tag-chip">Shared Projects</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span>Skills + Domain + Availability Matrix</span><span class="tag-chip">Profiles</span></div>
+                <div class="stage-row"><span>Targeted Collaboration Requests</span><span class="tag-chip">Connect</span></div>
+                <div class="stage-row"><span>Co-Author &amp; Shared Project Workspace</span><span class="tag-chip">Teams</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="3">
+              <div class="stage-copy">
+                <span class="module-num">04 · Research Community</span>
+                <h3>Domain-focused scholarly discussions</h3>
+                <p>Participate in dedicated communities across AI, ML, Robotics, Biotech, Physics, Mathematics, and Interdisciplinary Research with Q&amp;A, paper threads, and moderation tools.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Q&amp;A Threads</span>
+                  <span class="tag-chip">Paper Discussions</span>
+                  <span class="tag-chip">Moderation</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span>r/ArtificialIntelligence · r/Biotech · r/Physics</span><span class="tag-chip">Channels</span></div>
+                <div class="stage-row"><span>Peer Critique &amp; Methodological Q&amp;A</span><span class="tag-chip">Upvotes</span></div>
+                <div class="stage-row"><span>Community Guidelines &amp; Reporting</span><span class="tag-chip">Trusted</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="4">
+              <div class="stage-copy">
+                <span class="module-num">05 · Institutional Workspace</span>
+                <h3>Verified portals for universities &amp; labs</h3>
+                <p>Enable universities, departments, and R&amp;D labs to verify their organization, manage members with role-based isolation, publish opportunities, and analyze research talent.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Org Isolation</span>
+                  <span class="tag-chip">Verification</span>
+                  <span class="tag-chip">Department Management</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span>Verified Institution &amp; Lab Badge</span><span class="tag-chip">Verified</span></div>
+                <div class="stage-row"><span>Department-Scoped Applicant Review</span><span class="tag-chip">RBAC</span></div>
+                <div class="stage-row"><span>Institutional Announcements &amp; Analytics</span><span class="tag-chip">Insights</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="5">
+              <div class="stage-copy">
+                <span class="module-num">06 · Researko Events &amp; Learning</span>
+                <h3>Webinars, paper readings &amp; workshops</h3>
+                <p>Host and join research methodology workshops, AI/ML training sessions, guest lectures, and virtual conferences with capacity tracking, reminders, and post-event resources.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Webinars</span>
+                  <span class="tag-chip">Reading Groups</span>
+                  <span class="tag-chip">Certificates</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div class="scan-beam"></div>
+                <div class="stage-row"><span><span class="stage-pulse-ring" style="display:inline-block;margin-right:8px;"></span>Meet &amp; Zoom Joining Integration</span><span class="tag-chip">Live</span></div>
+                <div class="stage-row"><span>Capacity Management &amp; Event Reminders</span><span class="tag-chip">RSVP</span></div>
+                <div class="stage-row"><span>Speaker Bios, Slides &amp; Certificates</span><span class="tag-chip">Learning</span></div>
+              </div>
+            </div>
+
+            <div class="stage-panel" data-pillar-panel="6">
+              <div class="stage-copy">
+                <span class="module-num">07 · AI Research Intelligence</span>
+                <h3>Explainable matching across the ecosystem</h3>
+                <p>Transparent embeddings and relevance ranking match researchers to opportunities, peers, papers, and workshops—showing shared interests, overlapping skills, and clear match reasons.</p>
+                <div class="stage-tags">
+                  <span class="tag-chip">Explainable AI</span>
+                  <span class="tag-chip">Embeddings</span>
+                  <span class="tag-chip">Human Feedback</span>
+                </div>
+              </div>
+              <div class="stage-visual-box" aria-hidden="true">
+                <div style="font-size:0.82rem; font-weight:600;">Transparent Match Breakdown</div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);"><span>Shared Research Domains</span><span>Signal Weight</span></div>
+                  <div class="match-meter"><div class="match-meter-fill" style="width: 88%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);"><span>Overlapping Technical Skills</span><span>Signal Weight</span></div>
+                  <div class="match-meter"><div class="match-meter-fill" style="width: 76%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);"><span>Collaboration &amp; Availability Fit</span><span>Signal Weight</span></div>
+                  <div class="match-meter"><div class="match-meter-fill" style="width: 82%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="module-card">
+            <div>
+              <span class="module-num">01. Research Discovery</span>
+              <h3>Research Discovery</h3>
+              <p>Discover research papers, topics, publications, and researchers based on your interests.</p>
+            </div>
+            <div class="module-preview" aria-hidden="true">
+              <div class="module-preview-row">
+                <span>Semantic &amp; natural-language search</span>
+                <span class="tag-chip">OpenAlex · arXiv</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Personal paper libraries &amp; alerts</span>
+                <span class="tag-chip">Organize</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Structured AI paper summaries</span>
+                <span class="tag-chip">Citation Safe</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card" id="opportunities">
+            <div>
+              <span class="module-num">02. Research Opportunities</span>
+              <h3>Research Opportunities</h3>
+              <p>Publish research projects, invite collaborators, and find people interested in working on your ideas.</p>
+            </div>
+            <div class="module-preview" aria-hidden="true">
+              <div class="module-preview-row">
+                <span>Internships, RA roles &amp; lab calls</span>
+                <span class="tag-chip">Verified</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Clear eligibility &amp; compensation tags</span>
+                <span class="tag-chip">Transparent</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Application tracking &amp; shortlisting</span>
+                <span class="tag-chip">End-to-End</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card" id="collaboration">
+            <div>
+              <span class="module-num">03. Global Collaboration</span>
+              <h3>Global Collaboration</h3>
+              <p>Connect with students, professors, researchers, and innovators.</p>
+            </div>
+            <div class="module-preview" aria-hidden="true">
+              <div class="module-preview-row">
+                <span>Skill &amp; research-interest profiles</span>
+                <span class="tag-chip">Global</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Structured collaboration requests</span>
+                <span class="tag-chip">Teammates</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Shared teams &amp; research projects</span>
+                <span class="tag-chip">Co-Author</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card" id="community">
+            <div>
+              <span class="module-num">04. Research Community</span>
+              <h3>Research Community</h3>
+              <p>Discuss ideas, ask questions, share discoveries, and participate in research discussions.</p>
+            </div>
+            <div class="module-preview" aria-hidden="true">
+              <div class="module-preview-row">
+                <span>Topic-focused research communities</span>
+                <span class="tag-chip">12+ Domains</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Q&amp;A, paper critiques &amp; replies</span>
+                <span class="tag-chip">Discourse</span>
+              </div>
+              <div class="module-preview-row">
+                <span>Reporting &amp; academic moderation</span>
+                <span class="tag-chip">High Signal</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="module-card" id="institutions">
+            <div>
+              <span class="module-num">05. Institutional Workspace</span>
+              <h3>Institutional Workspace</h3>
+              <p>Dedicated verified portals for universities, departments, and research labs with role-based data isolation.</p>
+            </div>
+          </article>
+
+          <article class="module-card" id="events">
+            <div>
+              <span class="module-num">06. Events &amp; Learning</span>
+              <h3>Events &amp; Learning</h3>
+              <p>Webinars, paper reading groups, AI/ML workshops, and virtual conferences with RSVP tracking and resources.</p>
+            </div>
+          </article>
+
+          <article class="module-card" id="intelligence">
+            <div>
+              <span class="module-num">07. AI Research Intelligence</span>
+              <h3>AI Research Intelligence</h3>
+              <p>Explainable opportunity, peer, paper, and event recommendations powered by open embeddings and clear match reasons.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section E: How Researko Works -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">How Researko Works</span>
+          <h2 class="section-title">From waitlist registration to your research network.</h2>
+          <p class="section-desc">
+            Four simple steps help us tailor Researko to your discipline, academic stage, and collaboration goals before launch.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-index">01</div>
+            <h3>Create your early-access registration</h3>
+            <p>Share your basic contact details and current role to reserve your verified spot in Cohort 01.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-index">02</div>
+            <h3>Tell us about your academic background</h3>
+            <p>Add your institution, degree, department, and academic status for accurate peer discovery.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-index">03</div>
+            <h3>Select your research interests</h3>
+            <p>Choose your research domains, topics, and what you want to discover, build, or mentor.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-index">04</div>
+            <h3>Get notified when Researko launches</h3>
+            <p>Receive your unique registration ID, track referrals, and get priority onboarding invitations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section F: Who is Researko for? -->
+    <section class="section" id="audience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Who Is Researko For?</span>
+          <h2 class="section-title">Built for every contributor to human knowledge.</h2>
+          <p class="section-desc">
+            Whether you are publishing your first undergraduate paper or leading an international laboratory, Researko connects you with the right people.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-card">
+            <h3>Undergraduate students</h3>
+            <p>Explore domains, find research mentors, and join real academic projects early.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Postgraduate students</h3>
+            <p>Discover thesis collaborators, specialized datasets, and cross-university peers.</p>
+          </div>
+          <div class="audience-card">
+            <h3>PhD scholars</h3>
+            <p>Exchange methodologies, co-author interdisciplinary papers, and expand scholarly reach.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Professors and faculty</h3>
+            <p>Recruit motivated fellows, publish lab openings, and mentor emerging talent.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Independent researchers</h3>
+            <p>Access structured scholarly communities and publish open ideas without institutional barriers.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Industry researchers</h3>
+            <p>Bridge applied R&amp;D with academic labs and frontier scientific literature.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Research institutions</h3>
+            <p>Showcase active programs, attract global talent, and foster multi-lab partnerships.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Innovators &amp; enthusiasts</h3>
+            <p>Stay connected to breakthroughs, ask deep questions, and contribute to open science.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section G: Waitlist CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <span class="pill-badge" style="margin-bottom: 18px;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Limited Pre-Launch Access
+          </span>
+          <h2>Be part of the future of collaborative research.</h2>
+          <p>
+            Join the early Researko community and be among the first to experience a connected research ecosystem.
+          </p>
+          <a href="/waitlist.html" class="btn btn-primary btn-lg">Get Early Access</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section H: FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title">Everything you need to know about early access.</h2>
+          <p class="section-desc">
+            Answers covering registration, eligibility, pricing, launch cohorts, collaboration, and data privacy.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>1. How does the Researko early-access registration work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Our five-step registration collects your profile, academic background, research interests, and collaboration goals. Once submitted, you receive a unique registration ID (e.g., <code>RSK-XXXXXX</code>), your waitlist position, and a personal referral link.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>2. Who is eligible to join the Researko waitlist?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Anyone actively involved or genuinely interested in research—including undergraduate and postgraduate students, PhD scholars, professors, independent researchers, industry R&amp;D practitioners, and research institutions worldwide.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>3. Is Researko free to join during early access and after launch?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Joining the waitlist is completely free. Core discovery, researcher profiles, and community discussions will remain free for individual students and researchers, with optional institutional and lab workspace tiers planned later.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>4. When will Researko launch and how are invites sent?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                We are rolling out Cohort 01 in waves prioritized by registration order, interdisciplinary balance, and community referrals. You will receive an email invitation with your onboarding link as soon as your cohort opens.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>5. What kinds of research opportunities can I publish or find?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                You will be able to publish open research collaborations, co-author requests, undergraduate/PhD project openings, lab fellowships, dataset challenges, and interdisciplinary working groups.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>6. How does Researko support global collaboration across fields?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Because your registration maps your research domains, specific topics, keywords, and participation goals (such as finding mentors or building interdisciplinary ties), Researko matches complementary minds across institutions and borders.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>7. Why do you ask for detailed research interests during signup?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Instead of launching an empty social network, we use aggregate interest insights to curate relevant initial communities, seed high-signal discovery feeds, and connect founding cohorts around shared problems.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>8. How is my personal information and research data protected?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Your waitlist details are stored securely and are never publicly listed or sold to third parties. Public status checks require your private confirmation token, and you control whether you receive launch updates. Read our full <a href="/privacy.html" style="color: var(--accent-sky); text-decoration: underline;">Privacy Policy</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-24">
+          <a href="/faq.html" class="btn btn-secondary">View All FAQ Answers</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section I: Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#0B1120"/>
+              <rect x="1" y="1" width="62" height="62" rx="15" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+              <path d="M20 42L32 18L46 34L28 46L20 42Z" stroke="#38BDF8" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="32" cy="18" r="4.5" fill="#38BDF8"/>
+              <circle cx="46" cy="34" r="4" fill="#818CF8"/>
+              <circle cx="20" cy="42" r="4" fill="#34D399"/>
+            </svg>
+            <span>Researko</span>
+          </a>
+          <p class="footer-desc">
+            Research. Connect. Collaborate. A global research discovery and collaboration ecosystem built for the next generation of scholars and innovators.
+          </p>
+          <div class="social-row" aria-label="Social media links">
+            <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#opportunities">Opportunities</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="/waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Researko</a></li>
+            <li><a href="#audience">Who It's For</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="mailto:hello@researko.org">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Access</h4>
+          <ul class="footer-links">
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/dashboard/">Admin Dashboard</a></li>
+            <li><a href="/admin/">Django Admin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Researko. All rights reserved.</span>
+        <span>Built for global research discovery and collaboration.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Researko Waitlist</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'assets/favicon.svg' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/form.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <!-- Administrator Login Gate -->
+  <section id="login-gate" class="login-gate">
+    <div class="login-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#0B1120"/>
+            <path d="M20 42L32 18L46 34L28 46L20 42Z" stroke="#38BDF8" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="32" cy="18" r="4.5" fill="#38BDF8"/>
+          </svg>
+          <span>Researko Admin</span>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <h2 style="margin: 0 0 6px; font-size: 1.35rem;">Authorized Access Only</h2>
+      <p style="margin: 0 0 20px; color: var(--text-secondary); font-size: 0.9rem;">
+        Sign in with your Django administrator credentials to manage early-access registrations and analytics.
+      </p>
+
+      <div id="login-error" class="form-alert hidden" role="alert"></div>
+
+      <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" class="form-control" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" class="form-control" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Sign In to Dashboard</button>
+      </form>
+
+      <div style="margin-top: 18px; text-align: center; font-size: 0.84rem; color: var(--text-muted);">
+        <a href="/" style="color: var(--accent-sky);">Return to public website</a> ·
+        <a href="/admin/" style="color: var(--text-secondary);">Django Admin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Shell -->
+  <div id="dashboard-shell" class="admin-shell hidden">
+    <aside class="admin-sidebar">
+      <div>
+        <a href="/" class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#0B1120"/>
+            <path d="M20 42L32 18L46 34L28 46L20 42Z" stroke="#38BDF8" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="32" cy="18" r="4.5" fill="#38BDF8"/>
+          </svg>
+          <span>Researko</span>
+        </a>
+        <div id="admin-username-badge" style="margin-top: 10px; font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);"></div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          <button type="button" class="sidebar-link active" data-tab="overview">Overview &amp; Registrations</button>
+          <button type="button" class="sidebar-link" data-tab="analytics">Deep Analytics</button>
+          <a href="/admin/" class="sidebar-link">Django Admin Portal</a>
+          <a href="/" class="sidebar-link">Public Landing Page</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btn-admin-logout" class="btn btn-secondary btn-sm" style="width: 100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div id="dashboard-error" class="form-alert hidden" role="alert" style="margin-bottom: 16px;"></div>
+      <div class="admin-topbar">
+        <div>
+          <h1>Waitlist Command Center</h1>
+          <p>Monitor cohort growth, analyze researcher demographics, update status, and export filtered CSVs.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+            <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-refresh-data" class="btn btn-secondary btn-sm">Refresh</button>
+          <button type="button" id="btn-export-csv" class="btn btn-primary btn-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Registrations</div>
+          <div id="kpi-total" class="kpi-value">0</div>
+          <div class="kpi-sub">All verified waitlist records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Registrations Today</div>
+          <div id="kpi-today" class="kpi-value">0</div>
+          <div class="kpi-sub">UTC calendar day</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Registrations This Week</div>
+          <div id="kpi-week" class="kpi-value">0</div>
+          <div class="kpi-sub">Last 7 days</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Invited Cohort</div>
+          <div id="kpi-invited" class="kpi-value">0</div>
+          <div id="kpi-status-sub" class="kpi-sub" style="color: var(--text-secondary);">New: 0 · Reviewed: 0</div>
+        </div>
+      </div>
+
+      <!-- Overview & Registration Management Tab -->
+      <section id="tab-overview" class="dashboard-tab">
+        <div class="analytics-grid">
+          <div class="panel-card">
+            <h3>Most Popular Research Domains</h3>
+            <div id="dist-domains" class="bar-list"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Most Popular User Roles</h3>
+            <div id="dist-roles" class="bar-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+            <h3 style="margin: 0;">Registration Management</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Click any row to inspect full profile &amp; update status</span>
+          </div>
+
+          <div class="filter-bar">
+            <input id="filter-search" type="search" class="form-control" aria-label="Search registrations" placeholder="Search ID, name, email, topics..." />
+            <select id="filter-country" class="form-control" aria-label="Filter by country"><option value="">All Countries</option></select>
+            <select id="filter-institution" class="form-control" aria-label="Filter by institution"><option value="">All Institutions</option></select>
+            <select id="filter-domain" class="form-control" aria-label="Filter by research domain"><option value="">All Domains</option></select>
+            <select id="filter-role" class="form-control" aria-label="Filter by role"><option value="">All Roles</option></select>
+            <select id="filter-status" class="form-control" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="new">New</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="invited">Invited</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="reg-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Institution</th>
+                  <th>Domain</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="pagination-summary" aria-live="polite">Showing 0 results</span>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="btn-page-prev" class="btn btn-secondary btn-sm">Previous</button>
+              <button type="button" id="btn-page-next" class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deep Analytics Tab -->
+      <section id="tab-analytics" class="dashboard-tab hidden">
+        <div class="panel-card" style="margin-bottom: 20px;">
+          <h3>14-Day Registration Velocity</h3>
+          <div id="trend-chart" class="trend-bars"></div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel-card">
+            <h3>Country Distribution</h3>
+            <div id="dist-countries" class="bar-list"></div>
+          </div>
+          <div class="panel-card">
+            <h3>University / Institution Distribution</h3>
+            <div id="dist-universities" class="bar-list"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Platform Participation Goals</h3>
+            <div id="dist-participation" class="bar-list"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Discovery Sources</h3>
+            <div id="dist-discovery" class="bar-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Individual Registration Detail Drawer -->
+  <div id="detail-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-reg-id">
+    <div class="detail-drawer">
+      <div class="drawer-header">
+        <div>
+          <span style="font-size: 0.74rem; font-family: var(--font-mono); color: var(--accent-sky);">REGISTRATION RECORD</span>
+          <h2 id="drawer-reg-id" style="margin: 4px 0 0; font-size: 1.25rem;">RSK-XXXXXX</h2>
+        </div>
+        <button type="button" id="btn-close-drawer" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Update Review Status</h4>
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 10px;">
+          <select id="drawer-status-select" class="form-control">
+            <option value="new">New</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="invited">Invited</option>
+          </select>
+          <button type="button" id="btn-save-status" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+        <textarea id="drawer-admin-notes" class="form-control" style="min-height: 76px;" placeholder="Internal reviewer notes..."></textarea>
+        <div id="drawer-save-msg" aria-live="polite" style="margin-top: 6px; font-size: 0.82rem; color: var(--accent-emerald);"></div>
+      </div>
+
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>
