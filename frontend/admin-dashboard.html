@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   <link rel="stylesheet" href="{% static 'css/form.css' %}" />
   <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}" />
   <script src="{% static 'js/theme.js' %}"></script>
 </head>
 <body>
@@ -99,7 +100,7 @@
           <h1>Waitlist Command Center</h1>
           <p>Monitor cohort growth, analyze researcher demographics, update status, and export filtered CSVs.</p>
         </div>
-        <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="admin-topbar-actions">
           <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
             <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4"/>
@@ -241,7 +242,7 @@
 
       <div class="drawer-section">
         <h4>Update Review Status</h4>
-        <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 10px;">
+        <div class="drawer-status-row">
           <select id="drawer-status-select" class="form-control">
             <option value="new">New</option>
             <option value="reviewed">Reviewed</option>

@@ -122,7 +122,8 @@ python manage.py test waitlist
 1. Copy `.env.example` to `.env` in the project root and set:
    - `DJANGO_DEBUG=False` (required; `SECRET_KEY` is mandatory when DEBUG is off)
    - `DJANGO_SECRET_KEY=<64+ char random key>` (e.g. `python -c "import secrets; print(secrets.token_urlsafe(50))"`)
-   - `DJANGO_ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com`
+   - `DJANGO_ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com` (Render's `RENDER_EXTERNAL_HOSTNAME` is also added automatically)
+   - `DJANGO_CSRF_TRUSTED_ORIGINS=https://your-service.onrender.com,https://yourdomain.com` (Render's `RENDER_EXTERNAL_URL` and `https://` `SITE_BASE_URL` are also added automatically)
    - `DJANGO_SECURE_SSL_REDIRECT=True` and `DJANGO_HSTS_SECONDS=31536000` once TLS is enforced at the proxy
    - `DATABASE_URL=postgres://user:password@host:5432/researko`
    - SMTP settings (`EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`)
@@ -154,7 +155,7 @@ python manage.py test waitlist
 ## Security Notes
 
 - `/dashboard/` and `/admin-dashboard.html` are staff-session protected; admin APIs enforce `IsAdminUser` + CSRF.
-- Public status lookups require both `registration_id` and the private `access_token`; the token is stripped from the success page URL via `history.replaceState` and `Referrer-Policy: no-referrer` is set.
+- Public status lookups require both `registration_id` and the private `access_token`; the token is stripped from the success page URL via `history.replaceState` and `Referrer-Policy: same-origin` is set so cross-origin referrers are stripped while same-origin HTTPS CSRF checks continue to work.
 - Registration and admin-login endpoints have scoped rate limits; duplicate email races are handled via DB `IntegrityError` → `409 Conflict`.
 - Waitlist positions are derived from the database-assigned primary key inside a transaction, avoiding concurrent `MAX()` races.
 - CSV exports (API and Django Admin) neutralize spreadsheet formula injection (`=`, `+`, `-`, `@`, tab, CR).

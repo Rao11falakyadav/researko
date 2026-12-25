@@ -52,6 +52,16 @@
     return match ? decodeURIComponent(match[2]) : '';
   }
 
+  async function ensureCsrfToken() {
+    let token = getCookie('csrftoken');
+    if (token) return token;
+    try {
+      await fetch('/api/admin/session/', { credentials: 'same-origin' });
+      token = getCookie('csrftoken');
+    } catch (_) {}
+    return token;
+  }
+
   const dashboardError = document.getElementById('dashboard-error');
   let lastFocusedElement = null;
 
@@ -421,12 +431,13 @@
       const password = document.getElementById('login-password').value;
 
       try {
+        const csrfToken = await ensureCsrfToken();
         const res = await fetch('/api/admin/login/', {
           method: 'POST',
           credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
-            'X-CSRFToken': getCookie('csrftoken'),
+            'X-CSRFToken': csrfToken,
           },
           body: JSON.stringify({ username, password }),
         });
@@ -448,10 +459,11 @@
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
       try {
+        const csrfToken = await ensureCsrfToken();
         await fetch('/api/admin/logout/', {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'X-CSRFToken': getCookie('csrftoken') },
+          headers: { 'X-CSRFToken': csrfToken },
         });
       } finally {
         showLoginGate();
@@ -497,12 +509,13 @@
       drawerSaveBtn.disabled = true;
       drawerSaveMsg.textContent = 'Saving...';
       try {
+        const csrfToken = await ensureCsrfToken();
         const res = await fetch(`/api/admin/registrations/${encodeURIComponent(activeDetailId)}/`, {
           method: 'PATCH',
           credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
-            'X-CSRFToken': getCookie('csrftoken'),
+            'X-CSRFToken': csrfToken,
           },
           body: JSON.stringify({
             status: drawerStatusSelect.value,

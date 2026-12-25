@@ -146,7 +146,6 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.6;
-  overflow-x: hidden;
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent),
     radial-gradient(ellipse 60% 40% at 90% 25%, rgba(99, 102, 241, 0.1), transparent);
@@ -314,7 +313,7 @@ svg {
 
 /* Mobile Navigation Drawer */
 .mobile-drawer {
-  display: none;
+  display: block;
   position: fixed;
   top: var(--nav-height);
   left: 0;
@@ -324,10 +323,18 @@ svg {
   padding: 20px 24px 28px;
   z-index: 49;
   backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
 .mobile-drawer.open {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .mobile-drawer-links {
@@ -1370,8 +1377,9 @@ svg {
 
 .hero-orbital-ring {
   position: absolute;
-  width: 320px;
-  height: 320px;
+  width: min(290px, 66%);
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 1px dashed rgba(56, 189, 248, 0.25);
   pointer-events: none;
@@ -1579,10 +1587,6 @@ svg {
 }
 
 @media (max-width: 960px) {
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
   .stage-window {
     grid-template-columns: 1fr;
   }

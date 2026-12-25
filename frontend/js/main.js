@@ -43,16 +43,41 @@
   const navToggle = document.getElementById('nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (navToggle && mobileDrawer) {
+    const closeDrawer = (restoreFocus = false) => {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      navToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) navToggle.focus();
+    };
+
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+
     navToggle.addEventListener('click', () => {
       const isOpen = mobileDrawer.classList.toggle('open');
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => closeDrawer(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeDrawer(true);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!mobileDrawer.classList.contains('open')) return;
+      if (mobileDrawer.contains(event.target) || navToggle.contains(event.target)) return;
+      closeDrawer(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1080 && mobileDrawer.classList.contains('open')) {
+        closeDrawer(false);
+      }
     });
   }
 
@@ -157,6 +182,14 @@
   }
 
   // FAQ Accordion
+  const syncOpenFaqHeights = () => {
+    document.querySelectorAll('.faq-item.open .faq-panel').forEach((panel) => {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    });
+  };
+  syncOpenFaqHeights();
+  window.addEventListener('resize', syncOpenFaqHeights);
+
   document.querySelectorAll('.faq-item').forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');
     const panel = item.querySelector('.faq-panel');

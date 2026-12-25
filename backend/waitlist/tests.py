@@ -353,3 +353,101 @@ class WaitlistPlatformTests(TestCase):
                 action='status_changed',
             ).exists()
         )
+
+    def test_csrf_settings_and_enforced_https_admin_flow(self):
+        from django.conf import settings
+        from django.test import override_settings
+
+        # Referrer-Policy must be 'same-origin' so HTTPS same-origin CSRF checks work.
+        self.assertEqual(settings.SECURE_REFERRER_POLICY, 'same-origin')
+        self.assertEqual(settings.CSRF_COOKIE_SAMESITE, 'Lax')
+        self.assertEqual(settings.SESSION_COOKIE_SAMESITE, 'Lax')
+
+        csrf_client = APIClient(enforce_csrf_checks=True)
+        https_origin = 'https://researko.onrender.com'
+
+        with override_settings(
+            ALLOWED_HOSTS=['localhost', '127.0.0.1', 'testserver', 'researko.onrender.com'],
+            CSRF_TRUSTED_ORIGINS=[https_origin],
+            SECURE_PROXY_SSL_HEADER=('HTTP_X_FORWARDED_PROTO', 'https'),
+        ):
+            # 1. Django Admin login form strictly enforces CSRF on HTTPS POSTs.
+            no_csrf_admin = csrf_client.post(
+                '/admin/login/?next=/dashboard/',
+                {'username': 'admin', 'password': 'StrongPassword123!'},
+                HTTP_HOST='researko.onrender.com',
+                HTTP_ORIGIN=https_origin,
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(no_csrf_admin.status_code, status.HTTP_403_FORBIDDEN)
+
+            # 2. Fetch CSRF cookie via /api/admin/session/ and verify untrusted Origin is rejected.
+            sess_res = csrf_client.get(
+                '/api/admin/session/',
+                HTTP_HOST='researko.onrender.com',
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(sess_res.status_code, status.HTTP_200_OK)
+            csrf_token = csrf_client.cookies['csrftoken'].value
+
+            bad_origin = csrf_client.post(
+                '/admin/login/?next=/dashboard/',
+                {
+                    'username': 'admin',
+                    'password': 'StrongPassword123!',
+                    'csrfmiddlewaretoken': csrf_token,
+                },
+                HTTP_HOST='researko.onrender.com',
+                HTTP_ORIGIN='https://evil.example.com',
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(bad_origin.status_code, status.HTTP_403_FORBIDDEN)
+
+            # 3. Trusted HTTPS Origin + valid CSRF token succeeds on /admin/login/.
+            ok_admin_login = csrf_client.post(
+                '/admin/login/?next=/dashboard/',
+                {
+                    'username': 'admin',
+                    'password': 'StrongPassword123!',
+                    'csrfmiddlewaretoken': csrf_token,
+                },
+                HTTP_HOST='researko.onrender.com',
+                HTTP_ORIGIN=https_origin,
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(ok_admin_login.status_code, 302)
+            self.assertEqual(ok_admin_login['Location'], '/dashboard/')
+
+            # 4. Authorized dashboard access succeeds.
+            dash_res = csrf_client.get(
+                '/dashboard/',
+                HTTP_HOST='researko.onrender.com',
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(dash_res.status_code, 200)
+
+            # 5. Authenticated DRF logout without CSRF token is rejected (403).
+            no_csrf_logout = csrf_client.post(
+                '/api/admin/logout/',
+                {},
+                format='json',
+                HTTP_HOST='researko.onrender.com',
+                HTTP_ORIGIN=https_origin,
+                HTTP_X_FORWARDED_PROTO='https',
+            )
+            self.assertEqual(no_csrf_logout.status_code, status.HTTP_403_FORBIDDEN)
+
+            # 6. CSRF-protected logout succeeds using refreshed cookie token.
+            csrf_after_login = csrf_client.cookies['csrftoken'].value
+            logout_res = csrf_client.post(
+                '/api/admin/logout/',
+                {},
+                format='json',
+                HTTP_HOST='researko.onrender.com',
+                HTTP_ORIGIN=https_origin,
+                HTTP_X_FORWARDED_PROTO='https',
+                HTTP_X_CSRFTOKEN=csrf_after_login,
+            )
+            self.assertEqual(logout_res.status_code, status.HTTP_200_OK)
+            self.assertFalse(logout_res.data['authenticated'])
+

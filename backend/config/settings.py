@@ -36,6 +36,33 @@ else:
 raw_hosts = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver')
 ALLOWED_HOSTS = [h.strip() for h in raw_hosts.split(',') if h.strip()]
 
+render_external_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if render_external_hostname and render_external_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_external_hostname)
+
+def _extract_origin(raw_url: str) -> str:
+    parsed = urlparse((raw_url or '').strip())
+    if parsed.scheme in ('http', 'https') and parsed.netloc:
+        return f'{parsed.scheme}://{parsed.netloc}'
+    return ''
+
+raw_csrf_origins = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '')
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in raw_csrf_origins.split(',')
+    if origin.strip()
+]
+
+for candidate in (
+    os.environ.get('RENDER_EXTERNAL_URL', ''),
+    f'https://{render_external_hostname}' if render_external_hostname else '',
+    os.environ.get('SITE_BASE_URL', ''),
+):
+    origin = _extract_origin(candidate)
+    if origin and origin not in CSRF_TRUSTED_ORIGINS:
+        if origin.startswith('https://') or DEBUG or RUNNING_TESTS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -169,7 +196,11 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Researko <hello@resea
 SITE_BASE_URL = os.environ.get('SITE_BASE_URL', 'http://127.0.0.1:8000')
 
 # Security hardening for non-DEBUG production deployments
-SECURE_REFERRER_POLICY = 'no-referrer'
+# Use 'same-origin' so browsers send Referer on same-origin HTTPS POSTs (required by Django CSRF)
+# while still stripping Referer on cross-origin navigation.
+SECURE_REFERRER_POLICY = 'same-origin'
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'False').lower() in (
